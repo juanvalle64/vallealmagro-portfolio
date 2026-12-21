@@ -27,7 +27,7 @@ a{color:var(--accink)}
 <style>
 #gl{position:fixed;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.4s ease}
 #gl.on{opacity:1}
-#scrim{position:fixed;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(12,15,18,.9) 0%,rgba(12,15,18,.66) 36%,rgba(12,15,18,0) 64%)}
+#scrim{position:fixed;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(12,15,18,.95) 0%,rgba(12,15,18,.88) 40%,rgba(12,15,18,.4) 52%,rgba(12,15,18,0) 66%)}
 @media(max-width:860px){#scrim{background:linear-gradient(180deg,rgba(12,15,18,.3) 0%,rgba(12,15,18,.86) 50%,rgba(12,15,18,.94) 100%)}}
 #tag{position:fixed;left:0;top:0;z-index:3;pointer-events:none;padding:6px 12px;border-radius:8px;background:rgba(12,15,18,.88);border:1px solid rgba(255,107,26,.6);font-size:13px;font-weight:500;white-space:nowrap;opacity:0;transition:opacity .3s;transform:translate(-50%,-150%);display:flex;gap:8px;align-items:center}
 #tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acc);animation:blink 1.4s infinite}
@@ -43,7 +43,8 @@ a{color:var(--accink)}
 #hud .tr{width:90px;height:3px;border-radius:2px;background:var(--s3);overflow:hidden}
 #hud-bar{display:block;height:100%;background:var(--accink);transform-origin:0 50%;transform:scaleX(0)}
 @media(max-width:860px){#hud{right:12px;bottom:12px}#hud .tr{display:none}}
-header{position:fixed;inset:0 0 auto;z-index:10;background:linear-gradient(rgba(12,15,18,.92),rgba(12,15,18,0))}
+@media(max-width:760px){#hud{display:none}}
+header{position:fixed;inset:0 0 auto;z-index:10;background:rgba(12,15,18,.84);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .bar{max-width:1240px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:16px;justify-content:space-between}
 .logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-family:'Space Grotesk';font-weight:500;font-size:17px}
 .logo i{width:30px;height:30px;border-radius:8px;background:var(--acc);display:grid;place-items:center;font-style:normal;color:#0c0f12;font-size:13px;font-weight:600}
@@ -230,7 +231,9 @@ h2{font-size:clamp(32px,4.4vw,52px);line-height:1.05}
 <div id="pj"></div>
 
 <style>
-.steps{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px;position:relative}
+.steps{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;position:relative}
+@media(max-width:1100px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .steps li{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px;position:relative;transition:border-color .4s}
 .steps li .ic{width:40px;height:40px;transition:background .4s,color .4s}
 .steps li.lit{border-color:rgba(255,107,26,.5)}
@@ -550,7 +553,7 @@ const GC=[['AI Fundamentals','FYJE9KOESSB8'],['AI for Brainstorming and Planning
 document.getElementById('certs').innerHTML=`<article class="big rv"><div style="display:flex;gap:16px;align-items:center"><span class="seal">${brand('google')}</span><div><h3>${L('Google AI Berufsbezogenes Zertifikat','Google AI Professional Certificate')}</h3><p class="meta" style="margin:4px 0 0">Google · ${L('Ausgestellt','Issued')} 12/2026 · ID MTFCOWU44FMX</p></div></div><ul class="courses">${GC.map(c=>`<li><span>${I(G.check,16)}${c[0]}</span><code>${c[1]}</code></li>`).join('')}</ul></article><div class="cert-side"><article class="cs rv" style="--d:.08s"><span class="ic">${I(G.scale,22)}</span><div><b>EU AI Act Essentials</b><span>KI-Campus · 12/2026</span><span>${L('Leistungsnachweis','Certificate of achievement')} · ID nNUowDkipG</span><span>${L('Teilnahmebestätigung','Certificate of participation')} · ID gkAEqW9h4L</span></div></article><article class="cs rv" style="--d:.16s"><span class="ic">${I(G.award,22)}</span><div><b>${L('Gesellenbrief Straßenbauer','Journeyman certificate, road builder')}</b><span>${L('Handwerkskammer für München und Oberbayern','Chamber of Crafts Munich and Upper Bavaria')} · 06/2021</span></div></article><article class="cs rv" style="--d:.24s"><span class="ic">${brand('linkedin')||I(G.check,22)}</span><div><b>${L('Alle Nachweise prüfbar','All credentials verifiable')}</b><span>${L('Mit Nachweis-ID auf meinem LinkedIn-Profil','With credential ID on my LinkedIn profile')}</span><a href="https://www.linkedin.com/in/juanmvalle/details/certifications/" style="font-size:14px;display:inline-flex;gap:6px;align-items:center;min-height:36px">LinkedIn ${I(G.arrow,14)}</a></div></article></div>`;
 
 // social
-document.getElementById('soc').innerHTML=`<a href="https://www.linkedin.com/in/juanmvalle">${I('<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/>')}LinkedIn</a><a href="https://github.com/juanvalle64">${brand('github')}GitHub</a><a href="https://www.instagram.com/thatsme_juan">${I('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/>')}Instagram</a><span class="btn s" aria-disabled="true" style="opacity:.55">${I(G.doc,18)}${L('Lebenslauf (PDF folgt)','CV (PDF to follow)')}</span>`;
+document.getElementById('soc').innerHTML=`<a href="https://www.linkedin.com/in/juanmvalle">${I('<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/>')}LinkedIn</a><a href="https://github.com/juanvalle64">${brand('github')}GitHub</a><a href="https://www.instagram.com/thatsme_juan">${I('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/>')}Instagram</a>`;
 
 // language
 const setLang=(l)=>{document.documentElement.dataset.lang=l;document.documentElement.lang=l;document.getElementById('b-de').setAttribute('aria-pressed',l==='de');document.getElementById('b-en').setAttribute('aria-pressed',l==='en');try{localStorage.setItem('jv-lang',l)}catch(e){}};
@@ -773,9 +776,9 @@ function frame(now){
  floors.forEach(f=>{f.material.emissiveIntensity=m*.35});
  core.material.opacity=m*.9;
  document.querySelectorAll('.card').forEach(c=>c.classList.toggle('on',c.id==='c-'+key));
- if(B[key]){const P=window.PROJ.find(q=>q.id===key);const g=B[key].g.position;tmp.set(g.x,B[key].top+2,g.z).project(camera);tag.textContent=P?P.n:'';tag.style.left=((tmp.x*.5+.5)*innerWidth)+'px';tag.style.top=((-tmp.y*.5+.5)*innerHeight)+'px';tag.style.opacity=(tmp.z<1&&!mobile.matches)?1:0}else tag.style.opacity=0;
+ if(B[key]){const P=window.PROJ.find(q=>q.id===key);const g=B[key].g.position;tmp.set(g.x,B[key].top+2,g.z).project(camera);tag.textContent=P?P.n:'';tag.style.left=((tmp.x*.5+.5)*innerWidth)+'px';tag.style.top=((-tmp.y*.5+.5)*innerHeight)+'px';tag.style.opacity=(tmp.z<1&&!mobile.matches&&(-tmp.y*.5+.5)*innerHeight>110)?1:0}else tag.style.opacity=0;
  // arcs
- arcs.forEach(a=>{a.line.material.opacity=m*.55;a.pulses.forEach(q=>{q.s.visible=m>.05;if(q.s.visible){const u=rm?q.o%1:(t*.22+q.o)%1;a.curve.getPointAt(u,q.s.position);q.s.scale.setScalar(.6+m*.6)}})});
+ arcs.forEach(a=>{a.line.material.opacity=m*.55;a.pulses.forEach(q=>{q.s.visible=m>.05;if(q.s.visible){const u=rm?q.o%1:(t*.22+q.o)%1;a.curve.getPointAt(u,q.s.position);q.s.scale.setScalar(.6+m*.6);q.s.visible=q.s.position.distanceTo(camera.position)>32}})});
  if(!rm){
   slew.rotation.y=Math.sin(t*.12)*.9;trolley.position.x=6+(Math.sin(t*.3)*.5+.5)*14;const drop=6+(Math.sin(t*.22)*.5+.5)*14;cable.scale.y=drop;cable.position.y=-drop/2;hook.position.y=-drop-.6;
   beacon.material.color.setHex(Math.floor(t*1.2)%2?0xff3b1a:0x3a1408);air.material.color.setHex(Math.floor(t*.9)%2?0xff2a10:0x2a0804);
